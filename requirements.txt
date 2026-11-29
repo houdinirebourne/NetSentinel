@@ -1,0 +1,16 @@
+# NetSentinel — N-IPS Dependencies
+# Core
+redis>=5.0.0
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+pyyaml>=6.0
+
+# Dashboard
+streamlit>=1.30.0
+
+# Zeek Log Monitoring
+# (uses built-in file tailing — no external dependency needed)
+
+# Utilities
+joblib>=1.3.0

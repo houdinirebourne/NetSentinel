@@ -1,0 +1,52 @@
+# NetSentinel — .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Models (large binaries)
+models/*.pkl
+models/*.joblib
+
+# Logs
+logs/*.log
+
+# Data
+data/*.csv
+data/*.json
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+
+# Zeek logs (large, regenerated per demo)
+*.log
+!requirements.txt
+
+# SQLite database
+*.db
+*.db-wal
+*.db-shm
+
+# Evaluation results (regenerated)
+evaluation/
+antigravity_export/

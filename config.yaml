@@ -1,0 +1,72 @@
+# ============================================================
+# NetSentinel — N-IPS Configuration
+# ============================================================
+
+# --- Redis Message Broker ---
+redis:
+  host: "127.0.0.1"
+  port: 6379
+  password: ""                    # Set if requirepass is enabled
+  stream_connections: "stream:connections"
+  stream_alerts: "stream:alerts"
+  stream_mitigation: "stream:mitigation"
+  max_stream_length: 10000       # Max entries in each stream
+
+# --- Zeek Ingestion ---
+zeek:
+  log_directory: "."
+  log_file: "conn.log"
+  watch_interval: 0.5            # Seconds between file checks
+
+# --- Isolation Forest Model ---
+model:
+  n_estimators: 100
+  contamination: "auto"          # Use auto thresholding to reduce false positives
+  max_samples: "auto"
+  random_state: 42
+  model_path: "models/isolation_forest.pkl"
+
+# --- Feature Extraction ---
+features:
+  numerical:
+    - "duration"
+    - "orig_bytes"
+    - "resp_bytes"
+    - "orig_pkts"
+    - "resp_pkts"
+    - "missed_bytes"
+  categorical:
+    proto: ["tcp", "udp", "icmp"]
+  derived:
+    - "bytes_ratio"              # orig_bytes / (resp_bytes + 1)
+    - "pkt_ratio"                # orig_pkts / (resp_pkts + 1)
+
+# --- Firewall Mitigation ---
+mitigation:
+  enabled: true
+  dry_run: true                  # SAFETY: Set false only for production
+  ttl_seconds: 180               # Auto-unblock after 3 minutes
+  max_blocked_ips: 500           # Maximum concurrent blocks
+  check_interval: 10             # Seconds between TTL expiry checks
+
+# --- Streamlit Dashboard ---
+dashboard:
+  host: "0.0.0.0"
+  port: 8501
+  refresh_interval: 2            # Seconds between dashboard refreshes
+
+# --- Email Notifications ---
+email:
+  enabled: true                    # Set true + fill credentials to activate
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender: "your-email@gmail.com"
+  password: ""                     # Use env var: NETSENTINEL_SMTP_PASSWORD
+  recipient: "recipient-email@gmail.com"
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  log_file: "logs/netsentinel.log"
+  format: "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s"
+  date_format: "%Y-%m-%dT%H:%M:%S"
